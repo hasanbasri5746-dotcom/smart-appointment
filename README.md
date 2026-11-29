@@ -1,5 +1,15 @@
 # AKILLI RANDEVU YÖNETİM SİSTEMİ
 
+## 🌐 CANLI DEMOYU AÇ
+
+**[>> SİTEYİ AÇ <<](https://abstracts-verification-indicated-atmosphere.trycloudflare.com)**
+
+Demo giriş: `demo@randevu.com` / `Demo123!` · Yönetici: `admin@randevu.com` / `Admin123!`
+
+> Not: Canlı demo, uygulamayı çalıştıran bilgisayar açıkken erişilebilir. Bağlantı kapanırsa yeni link için issues kısmına yazın.
+
+---
+
 PHP 8.2 + PDO/MySQL ile geliştirilmiş, kullanıcı ve yönetici panelleri bulunan tam işlevsel randevu yönetim uygulaması.
 
 - MVC yapısı (Controller / Model / View)
