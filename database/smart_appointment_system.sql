@@ -320,7 +320,12 @@ INSERT INTO `services` (`id`, `category_id`, `name`, `description`, `duration_mi
 INSERT INTO `users` (`id`, `full_name`, `email`, `phone`, `password`, `role`, `profile_image`, `is_active`, `email_verified_at`) VALUES
 (1, 'Sistem Yöneticisi', 'admin@randevu.com', '+90 532 000 00 01', '$2y$12$K8SKENL7HkxtyOGMMvBR5OlvPQs9WH.izA2/frfRQ9uKHKkkLb0Zy', 'admin', NULL, 1, NOW()),
 (2, 'Demo Kullanıcı', 'demo@randevu.com', '+90 532 111 22 33', '$2y$12$pXf31jFPVhvc8nFBAu5OE.m/pR0hVoZy6g5d16UMJtX1.JwQVOkwm', 'user', NULL, 1, NOW()),
-(3, 'Ayşe Yılmaz', 'ayse@example.com', '+90 533 444 55 66', '$2y$12$pXf31jFPVhvc8nFBAu5OE.m/pR0hVoZy6g5d16UMJtX1.JwQVOkwm', 'user', NULL, 1, NOW());
+(3, 'Ayşe Yılmaz', 'ayse@example.com', '+90 533 444 55 66', '$2y$12$pXf31jFPVhvc8nFBAu5OE.m/pR0hVoZy6g5d16UMJtX1.JwQVOkwm', 'user', NULL, 1, NOW()),
+(7, 'Elif Kaya', 'elif@example.com', '+90 534 111 22 33', '$2y$12$pXf31jFPVhvc8nFBAu5OE.m/pR0hVoZy6g5d16UMJtX1.JwQVOkwm', 'user', NULL, 1, NOW()),
+(8, 'Mert Doğan', 'mert@example.com', '+90 534 222 33 44', '$2y$12$pXf31jFPVhvc8nFBAu5OE.m/pR0hVoZy6g5d16UMJtX1.JwQVOkwm', 'user', NULL, 1, NOW()),
+(9, 'Selin Arslan', 'selin@example.com', '+90 534 333 44 55', '$2y$12$pXf31jFPVhvc8nFBAu5OE.m/pR0hVoZy6g5d16UMJtX1.JwQVOkwm', 'user', NULL, 1, NOW()),
+(10, 'Burak Şahin', 'burak@example.com', '+90 534 444 55 66', '$2y$12$pXf31jFPVhvc8nFBAu5OE.m/pR0hVoZy6g5d16UMJtX1.JwQVOkwm', 'user', NULL, 1, NOW()),
+(11, 'Deniz Çelik', 'deniz@example.com', '+90 534 555 66 77', '$2y$12$pXf31jFPVhvc8nFBAu5OE.m/pR0hVoZy6g5d16UMJtX1.JwQVOkwm', 'user', NULL, 1, NOW());
 
 -- =====================================================================
 -- ÖRNEK PERSONELLER
@@ -365,7 +370,17 @@ INSERT INTO `appointments` (`id`, `appointment_code`, `user_id`, `service_id`, `
 (2, 'RND-2026-0002', 2, 7, 3, '2026-12-05', '14:00:00', '15:00:00', 'pending', 'CV değerlendirmek istiyorum.', '2026-11-28 14:20:00'),
 (3, 'RND-2026-0003', 2, 4, 2, '2026-11-20', '11:00:00', '11:30:00', 'completed', NULL, '2026-11-15 10:00:00'),
 (4, 'RND-2026-0004', 2, 5, 2, '2026-11-25', '12:00:00', '12:45:00', 'cancelled', 'Planım değişti.', '2026-11-22 16:40:00'),
-(5, 'RND-2026-0005', 3, 2, 1, '2026-12-03', '09:30:00', '10:00:00', 'pending', NULL, '2026-11-29 08:30:00');
+(5, 'RND-2026-0005', 3, 2, 1, '2026-12-03', '09:30:00', '10:00:00', 'pending', NULL, '2026-11-29 08:30:00'),
+(6, 'RND-2026-0006', 7, 1, 1, '2026-11-27', '09:00:00', '09:30:00', 'confirmed', 'Yıllık kontrol.', '2026-11-26 10:10:00'),
+(7, 'RND-2026-0007', 8, 2, 1, '2026-11-28', '11:00:00', '11:30:00', 'completed', NULL, '2026-11-25 13:40:00'),
+(8, 'RND-2026-0008', 9, 3, 1, '2026-12-04', '13:00:00', '13:30:00', 'pending', 'Tahlil sonucu için.', '2026-11-29 09:05:00'),
+(9, 'RND-2026-0009', 10, 4, 2, '2026-11-27', '14:00:00', '14:30:00', 'confirmed', NULL, '2026-11-26 15:20:00'),
+(10, 'RND-2026-0010', 11, 5, 2, '2026-12-01', '10:00:00', '10:45:00', 'pending', NULL, '2026-11-28 11:45:00'),
+(11, 'RND-2026-0011', 7, 6, 2, '2026-12-08', '15:00:00', '16:00:00', 'pending', 'Cilt bakımı paketi.', '2026-11-29 12:00:00'),
+(12, 'RND-2026-0012', 8, 7, 3, '2026-11-26', '10:00:00', '11:00:00', 'completed', NULL, '2026-11-24 16:30:00'),
+(13, 'RND-2026-0013', 9, 8, 3, '2026-12-09', '13:30:00', '14:30:00', 'pending', 'Sözleşme incelemesi.', '2026-11-29 14:10:00'),
+(14, 'RND-2026-0014', 10, 9, 3, '2026-12-11', '11:00:00', '12:00:00', 'no_show', NULL, '2026-11-27 09:50:00'),
+(15, 'RND-2026-0015', 11, 1, 1, '2026-12-16', '12:00:00', '12:30:00', 'pending', NULL, '2026-11-29 15:00:00');
 
 UPDATE `appointments`
 SET `cancellation_reason` = 'Planım değişti.', `cancelled_by` = 2, `cancelled_at` = '2026-11-24 11:00:00'

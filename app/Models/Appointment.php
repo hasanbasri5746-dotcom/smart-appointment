@@ -94,6 +94,16 @@ final class Appointment extends Model
         return self::count('SELECT COUNT(*) ' . self::fromSql() . ' ' . $where, $params);
     }
 
+    /** Takvim görünümü için tarih aralığındaki randevular. */
+    public static function calendarRows(string $from, string $to): array
+    {
+        $sql = self::selectSql()
+            . ' WHERE a.appointment_date BETWEEN :date_from AND :date_to'
+            . ' ORDER BY a.appointment_date ASC, a.start_time ASC';
+
+        return self::q($sql, ['date_from' => $from, 'date_to' => $to]);
+    }
+
     public static function userFilters(int $userId, array $filters): array
     {
         $clauses = ['a.user_id = :uid'];

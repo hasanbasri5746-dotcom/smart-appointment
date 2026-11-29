@@ -18,6 +18,7 @@ use App\Models\Setting;
 use App\Models\Staff;
 use App\Models\User;
 use App\Models\WorkingHour;
+use DateTimeImmutable;
 
 final class AdminController extends Controller
 {
@@ -46,6 +47,44 @@ final class AdminController extends Controller
             'serviceCount' => Service::countActive(),
             'upcoming' => Appointment::allAdmin(['date_from' => date('Y-m-d')], 8),
             'recentUsers' => User::allWithFilters([], 6),
+        ]);
+    }
+
+    public function calendar(): void
+    {
+        $raw = trim((string) ($_GET['ay'] ?? ''));
+        $month = DateTimeImmutable::createFromFormat('!Y-m', $raw);
+        if ($month === false || $month->format('Y-m') !== $raw) {
+            $month = new DateTimeImmutable('first day of this month');
+        }
+
+        $rows = Appointment::calendarRows($month->format('Y-m-d'), $month->format('Y-m-t'));
+        $byDate = [];
+        foreach ($rows as $row) {
+            $byDate[$row['appointment_date']][] = $row;
+        }
+
+        $cells = [];
+        $startWeekday = (int) $month->format('N') - 1; // Pazartesi = 0
+        for ($i = 0; $i < $startWeekday; $i++) {
+            $cells[] = null;
+        }
+        $daysInMonth = (int) $month->format('t');
+        for ($day = 1; $day <= $daysInMonth; $day++) {
+            $cells[] = $month->setDate((int) $month->format('Y'), (int) $month->format('m'), $day);
+        }
+        while (count($cells) % 7 !== 0) {
+            $cells[] = null;
+        }
+
+        $this->view('admin.calendar', [
+            'title' => 'Randevu Takvimi',
+            'month' => $month,
+            'prevMonth' => $month->modify('first day of previous month')->format('Y-m'),
+            'nextMonth' => $month->modify('first day of next month')->format('Y-m'),
+            'weeks' => array_chunk($cells, 7),
+            'byDate' => $byDate,
+            'total' => count($rows),
         ]);
     }
 

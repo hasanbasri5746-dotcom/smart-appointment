@@ -54,6 +54,7 @@ return [
     ['GET', '/admin', 'App\Controllers\AdminController@dashboard', ['admin', 'admin_password']],
 
     ['GET', '/admin/randevular', 'App\Controllers\AdminController@appointments', ['admin', 'admin_password']],
+    ['GET', '/admin/takvim', 'App\Controllers\AdminController@calendar', ['admin', 'admin_password']],
     ['GET', '/admin/randevular/{id}', 'App\Controllers\AdminController@appointmentShow', ['admin', 'admin_password']],
     ['POST', '/admin/randevular/{id}/durum', 'App\Controllers\AdminController@updateStatus', ['admin', 'admin_password', 'csrf']],
     ['POST', '/admin/randevular/disport', 'App\Controllers\AdminController@export', ['admin', 'admin_password', 'csrf']],
