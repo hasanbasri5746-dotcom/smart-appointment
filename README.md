@@ -8,7 +8,7 @@ Demo giriş: `demo@randevu.com` / `Demo123!` · Yönetici: `admin@randevu.com` /
 
 > Not: Canlı demo, uygulamayı çalıştıran bilgisayar açıkken erişilebilir. Bağlantı kapanırsa yeni link için issues kısmına yazın.
 
-**Yeni eklenenler:** Lacivert + turuncu tema, yönetici panelinde aylık **randevu takvimi** (`/admin/takvim`) ve genişletilmiş örnek veri seti (11 kullanıcı, 15 randevu). Arayüzde Plus Jakarta Sans tipografisi, Bootstrap tema değişkenleriyle uyumlu renk paleti, aktif menü vurguları ve düzenli kart/tablo/form görünümü kullanılmıştır.
+**Yeni eklenenler:** Lacivert + turuncu tema, yönetici panelinde aylık **randevu takvimi** (`/admin/takvim`), kullanıcı panelinde kendi randevularını gösteren **takvimim** (`/takvimim`) ve tamamlanan randevulara **puan + yorum** sistemi (`/admin/yorumlar`). Plus Jakarta Sans tipografisi, Bootstrap tema değişkenleriyle uyumlu renk paleti, aktif menü vurguları ve düzenli kart/tablo/form görünümü kullanılmıştır.
 
 ---
 
@@ -17,8 +17,8 @@ PHP 8.2 + PDO/MySQL ile geliştirilmiş, kullanıcı ve yönetici panelleri bulu
 - MVC yapısı (Controller / Model / View)
 - PDO prepared statements, transaction ve `FOR UPDATE` kilitleme
 - CSRF, XSS kaçışı (`e()`), şifre hashleme, oturum yenileme, giriş denemesi kilidi
-- Kullanıcı: kayıt, giriş, profil, şifre değiştirme, hizmetler, randevu sihirbazı, randevularım, geçmiş randevular, iptal/erteleme, bildirimler
-- Yönetici: dashboard/grafikler, randevu filtreleme ve CSV dışa aktarma, kullanıcılar, kategoriler, hizmetler, personel, çalışma saatleri, tatiller, bildirimler, raporlar, ayarlar
+- Kullanıcı: kayıt, giriş, profil, şifre değiştirme, hizmetler, randevu sihirbazı, randevularım, **aylık takvim**, geçmiş randevular, iptal/erteleme, tamamlanan randevuya **puan/yorum**, bildirimler
+- Yönetici: dashboard/grafikler, randevu filtreleme ve CSV dışa aktarma, takvim, **yorumlar**, kullanıcılar, kategoriler, hizmetler, personel, çalışma saatleri, tatiller, bildirimler, raporlar, ayarlar
 - MySQL 8.0 / InnoDB / `utf8mb4`, foreign key ve index'ler
 
 ---
@@ -62,7 +62,7 @@ http://localhost/smart-appointment/public
 Dosya şunları yapar:
 
 - `smart_appointment_system` veritabanını oluşturur
-- 13 tabloyu (`users`, `appointments`, `staff`, `services`, ... + `login_attempts`) oluşturur
+- 14 tabloyu (`users`, `appointments`, `staff`, `services`, ... + `login_attempts`, `appointment_reviews`) oluşturur
 - Foreign key, index ve örnek verileri yükler
 - Örnek yönetici/kullanıcı hesaplarını ve randevuları ekler
 - Yönetici ilk giriş şifre değişimini zorunlu kılar

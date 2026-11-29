@@ -75,6 +75,22 @@ $tooLate = $cancellationLimit > 0 && ($appointmentAt - time()) < ($cancellationL
             <?php endforeach; ?>
             <div class="alert alert-light small mb-0">Randevu talebiniz yönetici tarafından değerlendirildiğinde durum burada güncellenir ve bildirim gönderilir.</div>
         </div>
+
+        <?php if ($a['status'] === 'completed'): ?>
+            <div class="card-sa mt-4">
+                <h2 class="h5 fw-bold mb-3">Değerlendirmeniz</h2>
+                <?php if (!empty($review)): ?>
+                    <div class="stars-display fs-5" aria-label="<?= (int) $review['rating'] ?>/5 yıldız">
+                        <?= str_repeat('★', (int) $review['rating']) ?><span class="stars-empty"><?= str_repeat('★', 5 - (int) $review['rating']) ?></span>
+                    </div>
+                    <p class="small text-secondary mt-2 mb-3"><?= e($review['comment'] ?: 'Yorum bırakmadınız.') ?></p>
+                    <a href="<?= e(url('/randevularim/' . $a['id'] . '/puan')) ?>" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil me-1"></i>Değerlendirmeyi düzenle</a>
+                <?php else: ?>
+                    <p class="text-secondary small">Bu randevuyu değerlendirerek deneyiminizi paylaşabilirsiniz.</p>
+                    <a href="<?= e(url('/randevularim/' . $a['id'] . '/puan')) ?>" class="btn btn-sm btn-soft"><i class="bi bi-star me-1"></i>Puan ver</a>
+                <?php endif; ?>
+            </div>
+        <?php endif; ?>
     </div>
 </div>
 

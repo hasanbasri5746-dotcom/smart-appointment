@@ -39,6 +39,9 @@ return [
     ['POST', '/randevularim/{id}/iptal', 'App\Controllers\AppointmentController@cancelPost', ['auth', 'csrf']],
     ['GET', '/randevularim/{id}/degistir', 'App\Controllers\AppointmentController@edit', ['auth']],
     ['POST', '/randevularim/{id}/degistir', 'App\Controllers\AppointmentController@updatePost', ['auth', 'csrf']],
+    ['GET', '/takvimim', 'App\Controllers\AppointmentController@calendar', ['auth']],
+    ['GET', '/randevularim/{id}/puan', 'App\Controllers\ReviewController@create', ['auth']],
+    ['POST', '/randevularim/{id}/puan', 'App\Controllers\ReviewController@store', ['auth', 'csrf']],
 
     ['GET', '/bildirimler', 'App\Controllers\NotificationController@index', ['auth']],
     ['POST', '/bildirimler/{id}/okundu', 'App\Controllers\NotificationController@markRead', ['auth', 'csrf']],
@@ -55,6 +58,7 @@ return [
 
     ['GET', '/admin/randevular', 'App\Controllers\AdminController@appointments', ['admin', 'admin_password']],
     ['GET', '/admin/takvim', 'App\Controllers\AdminController@calendar', ['admin', 'admin_password']],
+    ['GET', '/admin/yorumlar', 'App\Controllers\AdminController@reviews', ['admin', 'admin_password']],
     ['GET', '/admin/randevular/{id}', 'App\Controllers\AdminController@appointmentShow', ['admin', 'admin_password']],
     ['POST', '/admin/randevular/{id}/durum', 'App\Controllers\AdminController@updateStatus', ['admin', 'admin_password', 'csrf']],
     ['POST', '/admin/randevular/disport', 'App\Controllers\AdminController@export', ['admin', 'admin_password', 'csrf']],

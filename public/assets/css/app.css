@@ -327,6 +327,18 @@ hr { border-color: var(--sa-border); opacity: 1; }
     .calendar-cell { min-height: 80px; padding: .3rem; }
     .calendar-event { font-size: .62rem; padding: .2rem; }
 }
+/* ---------- Puan ve yorum ---------- */
+.rating-stars { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: .35rem; }
+.rating-stars input { appearance: none; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.rating-stars label { cursor: pointer; font-size: 2.15rem; line-height: 1; color: var(--sa-border); transition: transform .15s ease, color .15s ease; }
+.rating-stars label:hover,
+.rating-stars label:hover ~ label,
+.rating-stars input:checked ~ label { color: #f59e0b; }
+.rating-stars label:hover { transform: scale(1.12); }
+.rating-stars input:focus-visible + label { outline: 2px solid var(--sa-primary); outline-offset: 3px; border-radius: 5px; }
+.stars-display { color: #f59e0b; letter-spacing: .05em; white-space: nowrap; }
+.stars-empty { color: var(--sa-border); }
+
 @media print {
     .admin-sidebar, .admin-topbar, .glass-nav, .app-footer, .flash-stack { display: none !important; }
     .admin-inner { padding: 0; }

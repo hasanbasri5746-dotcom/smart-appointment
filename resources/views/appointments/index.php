@@ -7,7 +7,10 @@ $baseParams = $query;
         <h1 class="h2 fw-bold mb-1"><?= e($title) ?></h1>
         <p class="text-secondary mb-0">Toplam <?= (int) $total ?> randevunuz listeleniyor.</p>
     </div>
-    <a href="<?= e(url('/randevu-olustur')) ?>" class="btn btn-primary"><i class="bi bi-plus-circle me-2"></i>Yeni Randevu</a>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="<?= e(url('/takvimim')) ?>" class="btn btn-outline-secondary"><i class="bi bi-calendar3 me-2"></i>Takvimim</a>
+        <a href="<?= e(url('/randevu-olustur')) ?>" class="btn btn-primary"><i class="bi bi-plus-circle me-2"></i>Yeni Randevu</a>
+    </div>
 </div>
 
 <div class="card-sa mb-4">

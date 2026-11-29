@@ -7,7 +7,10 @@ $firstName = explode(' ', trim((string) ($user['full_name'] ?? '')))[0];
         <h1 class="h2 fw-bold mb-1">Merhaba, <?= e($firstName) ?> 👋</h1>
         <p class="text-secondary mb-0">Randevularınızın güncel durumunu buradan takip edebilirsiniz.</p>
     </div>
-    <a href="<?= e(url('/randevu-olustur')) ?>" class="btn btn-primary"><i class="bi bi-plus-circle me-2"></i>Hızlı Randevu Oluştur</a>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="<?= e(url('/takvimim')) ?>" class="btn btn-outline-secondary"><i class="bi bi-calendar3 me-2"></i>Takvimim</a>
+        <a href="<?= e(url('/randevu-olustur')) ?>" class="btn btn-primary"><i class="bi bi-plus-circle me-2"></i>Hızlı Randevu Oluştur</a>
+    </div>
 </div>
 
 <div class="row g-3 mb-4">

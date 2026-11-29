@@ -104,6 +104,16 @@ final class Appointment extends Model
         return self::q($sql, ['date_from' => $from, 'date_to' => $to]);
     }
 
+    /** Kullanıcının kendi takvimi için yalnızca kendi randevuları. */
+    public static function calendarRowsForUser(int $userId, string $from, string $to): array
+    {
+        $sql = self::selectSql()
+            . ' WHERE a.user_id = :uid AND a.appointment_date BETWEEN :date_from AND :date_to'
+            . ' ORDER BY a.appointment_date ASC, a.start_time ASC';
+
+        return self::q($sql, ['uid' => $userId, 'date_from' => $from, 'date_to' => $to]);
+    }
+
     public static function userFilters(int $userId, array $filters): array
     {
         $clauses = ['a.user_id = :uid'];

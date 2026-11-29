@@ -13,6 +13,7 @@ use App\Helpers\Validator;
 use App\Models\Appointment;
 use App\Models\Category;
 use App\Models\Holiday;
+use App\Models\Review;
 use App\Models\Service;
 use App\Models\Setting;
 use App\Models\Staff;
@@ -85,6 +86,14 @@ final class AdminController extends Controller
             'weeks' => array_chunk($cells, 7),
             'byDate' => $byDate,
             'total' => count($rows),
+        ]);
+    }
+
+    public function reviews(): void
+    {
+        $this->view('admin.reviews', [
+            'title' => 'Randevu Yorumları',
+            'reviews' => Review::allDetailed(200),
         ]);
     }
 

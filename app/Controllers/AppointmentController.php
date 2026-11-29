@@ -10,8 +10,10 @@ use App\Helpers\Validator;
 use App\Models\Appointment;
 use App\Models\AppointmentLog;
 use App\Models\Category;
+use App\Models\Review;
 use App\Models\Service;
 use App\Models\Staff;
+use DateTimeImmutable;
 
 final class AppointmentController extends Controller
 {
@@ -119,6 +121,44 @@ final class AppointmentController extends Controller
         $this->renderAppointments('Geçmiş Randevular', '/gecmis-randevular', $query);
     }
 
+    /** Kullanıcının kendi randevularını gösteren aylık takvim. */
+    public function calendar(): void
+    {
+        $raw = trim((string) ($_GET['ay'] ?? ''));
+        $month = DateTimeImmutable::createFromFormat('!Y-m', $raw);
+        if ($month === false || $month->format('Y-m') !== $raw) {
+            $month = new DateTimeImmutable('first day of this month');
+        }
+
+        $rows = Appointment::calendarRowsForUser(auth()->id(), $month->format('Y-m-d'), $month->format('Y-m-t'));
+        $byDate = [];
+        foreach ($rows as $row) {
+            $byDate[$row['appointment_date']][] = $row;
+        }
+
+        $cells = [];
+        for ($i = 0, $startWeekday = (int) $month->format('N') - 1; $i < $startWeekday; $i++) {
+            $cells[] = null; // Pazartesi = 0
+        }
+        $daysInMonth = (int) $month->format('t');
+        for ($day = 1; $day <= $daysInMonth; $day++) {
+            $cells[] = $month->setDate((int) $month->format('Y'), (int) $month->format('m'), $day);
+        }
+        while (count($cells) % 7 !== 0) {
+            $cells[] = null;
+        }
+
+        $this->view('appointments.calendar', [
+            'title' => 'Randevu Takvimim',
+            'month' => $month,
+            'prevMonth' => $month->modify('first day of previous month')->format('Y-m'),
+            'nextMonth' => $month->modify('first day of next month')->format('Y-m'),
+            'weeks' => array_chunk($cells, 7),
+            'byDate' => $byDate,
+            'total' => count($rows),
+        ]);
+    }
+
     private function renderAppointments(string $title, string $listPath, array $query): void
     {
         $filters = [
@@ -157,6 +197,7 @@ final class AppointmentController extends Controller
             'title' => 'Randevu Detayı',
             'appointment' => $appointment,
             'logs' => AppointmentLog::forAppointment($id),
+            'review' => Review::forAppointment($id),
             'cancellationLimit' => (int) ($this->setting('appointment_cancellation_limit', '24') ?: 0),
         ]);
     }

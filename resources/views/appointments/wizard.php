@@ -4,6 +4,7 @@ $oldService = (int) ($old['service_id'] ?? $preselectedService ?? 0);
 $oldStaff = (int) ($old['staff_id'] ?? 0);
 $oldDate = (string) ($old['appointment_date'] ?? $preselectedDate ?? date('Y-m-d'));
 $oldNote = (string) ($old['user_note'] ?? '');
+$oldCategoryId = $oldService > 0 ? (int) (\App\Models\Service::find($oldService)['category_id'] ?? 0) : 0;
 ?>
 <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
     <div>
@@ -44,7 +45,7 @@ $oldNote = (string) ($old['user_note'] ?? '');
                     <select class="form-select" id="category_id" data-role="category">
                         <option value="">Kategori seçin</option>
                         <?php foreach ($categories as $c): ?>
-                            <option value="<?= e($c['id']) ?>" <?= $oldService > 0 && (int) (Service::find($oldService)['category_id'] ?? 0) === (int) $c['id'] ? 'selected' : '' ?>><?= e($c['name']) ?></option>
+                            <option value="<?= e($c['id']) ?>" <?= $oldCategoryId === (int) $c['id'] ? 'selected' : '' ?>><?= e($c['name']) ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>

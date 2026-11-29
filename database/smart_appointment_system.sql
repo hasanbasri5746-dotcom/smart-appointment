@@ -13,6 +13,7 @@ CREATE DATABASE IF NOT EXISTS `smart_appointment_system`
 USE `smart_appointment_system`;
 
 DROP TABLE IF EXISTS `login_attempts`;
+DROP TABLE IF EXISTS `appointment_reviews`;
 DROP TABLE IF EXISTS `appointment_logs`;
 DROP TABLE IF EXISTS `notifications`;
 DROP TABLE IF EXISTS `password_resets`;
@@ -228,6 +229,27 @@ CREATE TABLE `appointment_logs` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------------------
+-- 10b) appointment_reviews - tamamlanan randevulara kullanıcı puanı/yorumu
+-- ---------------------------------------------------------------------
+CREATE TABLE `appointment_reviews` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `appointment_id` BIGINT UNSIGNED NOT NULL,
+    `user_id` BIGINT UNSIGNED NOT NULL,
+    `rating` TINYINT UNSIGNED NOT NULL,
+    `comment` TEXT NULL DEFAULT NULL,
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uq_review_appointment` (`appointment_id`),
+    KEY `idx_reviews_user` (`user_id`),
+    CONSTRAINT `fk_reviews_appointment` FOREIGN KEY (`appointment_id`)
+        REFERENCES `appointments` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT `fk_reviews_user` FOREIGN KEY (`user_id`)
+        REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT `chk_reviews_rating` CHECK (`rating` BETWEEN 1 AND 5)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------------------
 -- 11) settings
 -- ---------------------------------------------------------------------
 CREATE TABLE `settings` (
@@ -385,6 +407,14 @@ INSERT INTO `appointments` (`id`, `appointment_code`, `user_id`, `service_id`, `
 UPDATE `appointments`
 SET `cancellation_reason` = 'Planım değişti.', `cancelled_by` = 2, `cancelled_at` = '2026-11-24 11:00:00'
 WHERE `id` = 4;
+
+-- =====================================================================
+-- ÖRNEK PUAN VE YORUMLAR (tamamlanan randevular)
+-- =====================================================================
+INSERT INTO `appointment_reviews` (`appointment_id`, `user_id`, `rating`, `comment`, `created_at`) VALUES
+(3, 2, 5, 'Randevu çok sorunsuzdu, personel oldukça ilgiliydi. Teşekkürler.', '2026-11-21 09:30:00'),
+(7, 8, 4, 'Beklediğim gibi bir hizmet aldım, zamanlama çok iyiydi.', '2026-11-29 10:15:00'),
+(12, 8, 5, 'Danışmanımız sorunumuzu çözdü, kesinlikle tavsiye ederim.', '2026-11-28 17:40:00');
 
 -- =====================================================================
 -- BİLDİRİMLER VE RANDEVU KAYITLARI

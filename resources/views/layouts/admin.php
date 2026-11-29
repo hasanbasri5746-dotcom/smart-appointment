@@ -28,6 +28,7 @@
             <a href="<?= e(url('/admin')) ?>" class="<?= active_nav('/admin') && !str_contains($_SERVER['REQUEST_URI'] ?? '', '/admin/') ? 'active' : '' ?>"><i class="bi bi-speedometer2"></i>Dashboard</a>
             <a href="<?= e(url('/admin/randevular')) ?>" class="<?= active_nav('/admin/randevular') ?>"><i class="bi bi-calendar-event"></i>Randevular</a>
             <a href="<?= e(url('/admin/takvim')) ?>" class="<?= active_nav('/admin/takvim') ?>"><i class="bi bi-calendar3"></i>Takvim</a>
+            <a href="<?= e(url('/admin/yorumlar')) ?>" class="<?= active_nav('/admin/yorumlar') ?>"><i class="bi bi-stars"></i>Yorumlar</a>
             <a href="<?= e(url('/admin/kullanicilar')) ?>" class="<?= active_nav('/admin/kullanicilar') ?>"><i class="bi bi-people"></i>Kullanıcılar</a>
             <span class="sidebar-label">HİZMETLER</span>
             <a href="<?= e(url('/admin/kategoriler')) ?>" class="<?= active_nav('/admin/kategoriler') ?>"><i class="bi bi-grid"></i>Hizmet Kategorileri</a>

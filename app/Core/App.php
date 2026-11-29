@@ -98,7 +98,19 @@ final class App
             $reflection = new ReflectionMethod($class, $action);
             $args = [];
             foreach ($reflection->getParameters() as $parameter) {
-                $args[] = $params[$parameter->getName()] ?? null;
+                $value = $params[$parameter->getName()] ?? null;
+                $type = $parameter->getType();
+                if (is_string($value) && $type instanceof \ReflectionNamedType) {
+                    // URL parametreleri string gelir; controller imzasına göre dönüştür.
+                    $value = match ($type->getName()) {
+                        'int' => (int) $value,
+                        'float' => (float) $value,
+                        'bool' => (bool) $value,
+                        'string' => (string) $value,
+                        default => $value,
+                    };
+                }
+                $args[] = $value;
             }
             $controller->$action(...$args);
         } catch (\Throwable $e) {

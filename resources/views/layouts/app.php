@@ -34,6 +34,7 @@
                 <?php if (auth()->check()): ?>
                     <li class="nav-item"><a class="nav-link" href="<?= e(url('/randevu-olustur')) ?>">Randevu Al</a></li>
                     <li class="nav-item"><a class="nav-link" href="<?= e(url('/randevularim')) ?>">Randevularım</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<?= e(url('/takvimim')) ?>">Takvimim</a></li>
                     <li class="nav-item"><a class="nav-link" href="<?= e(url('/dashboard')) ?>">Panelim</a></li>
                 <?php endif; ?>
                 <li class="nav-item"><a class="nav-link" href="<?= e(url('/')) ?>#iletisim">İletişim</a></li>
