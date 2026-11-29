@@ -72,8 +72,9 @@ date_default_timezone_set(TIMEZONE);
  *   ziyaretçi /app/login adresindedir -> taban '/app', varlıklar '/app/public'
  */
 $scriptName = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
-$scriptDir = rtrim(dirname($scriptName), '/');
-if ($scriptDir === '.' || $scriptDir === '/') {
+// Windows PHP, dirname('/index.php') değerini '\' döndürür; her zaman '/' kullan.
+$scriptDir = rtrim(str_replace('\\', '/', dirname($scriptName)), '/');
+if ($scriptDir === '.' || $scriptDir === '/' || $scriptDir === '') {
     $scriptDir = '';
 }
 
