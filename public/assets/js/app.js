@@ -239,7 +239,15 @@
         });
     }
     wizard.querySelectorAll('[data-next]').forEach(function (btn) {
-        btn.addEventListener('click', function () { goTo(Number(btn.dataset.next)); });
+        btn.addEventListener('click', function () {
+            var target = Number(btn.dataset.next);
+            if (target === 3 && startInput && !startInput.value) {
+                setMessage('Lütfen müsait saatlerden birini seçin.', 'error');
+                if (slotGrid) slotGrid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+            goTo(target);
+        });
     });
     wizard.querySelectorAll('[data-prev]').forEach(function (btn) {
         btn.addEventListener('click', function () { goTo(Number(btn.dataset.prev)); });

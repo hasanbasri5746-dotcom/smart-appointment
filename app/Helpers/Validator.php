@@ -80,7 +80,8 @@ final class Validator
                     'max' => mb_strlen((string) $value) <= (int) $parameter,
                     'length' => mb_strlen((string) $value) === (int) $parameter,
                     'date' => $this->isDate((string) $value),
-                    'time' => (bool) preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', (string) $value),
+                    // Saatler HH:MM veya HH:MM:00 (örn. müsait saat butonları) olabilir.
+                    'time' => (bool) preg_match('/^([01]\d|2[0-3]):[0-5]\d(:00)?$/', (string) $value),
                     'in' => in_array((string) $value, explode(',', (string) $parameter), true),
                     'confirmed' => (string) $value === (string) ($this->data[$field . '_confirmation'] ?? ''),
                     'match' => (string) $value === (string) ($this->data[(string) $parameter] ?? ''),
