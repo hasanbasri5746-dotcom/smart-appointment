@@ -8,6 +8,9 @@
     <script>
         (function(){try{var t=localStorage.getItem('sa-theme');if(t)document.documentElement.setAttribute('data-bs-theme',t);}catch(e){}})();
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="<?= e(asset('css/app.css')) ?>" rel="stylesheet">
@@ -74,9 +77,12 @@
 <?php if (!empty($charts)): ?>
 <script>
     (function () {
-        const palette = ['#4f46e5', '#06b6d4', '#f59e0b', '#ef4444', '#10b981', '#8b5cf6'];
-        const grid = getComputedStyle(document.documentElement).getPropertyValue('--chart-grid').trim() || '#e5e7eb';
-        const text = getComputedStyle(document.documentElement).getPropertyValue('--chart-text').trim() || '#6b7280';
+        const styles = getComputedStyle(document.documentElement);
+        const primary = styles.getPropertyValue('--sa-primary').trim() || '#1e3a8a';
+        const accent = styles.getPropertyValue('--sa-accent').trim() || '#f97316';
+        const palette = [primary, accent, '#0ea5e9', '#f59e0b', '#10b981', '#8b5cf6'];
+        const grid = styles.getPropertyValue('--chart-grid').trim() || '#e3e8f0';
+        const text = styles.getPropertyValue('--chart-text').trim() || '#64748b';
         const mk = (id, data, label, type) => {
             const el = document.getElementById(id);
             if (!el || typeof Chart === 'undefined') return;
@@ -86,8 +92,8 @@
                     labels: data.map(x => x.label),
                     datasets: [{
                         label: label, data: data.map(x => Number(x.total)),
-                        backgroundColor: type === 'line' ? 'rgba(79,70,229,.15)' : palette,
-                        borderColor: type === 'line' ? '#4f46e5' : undefined,
+                        backgroundColor: type === 'line' ? primary + '26' : palette,
+                        borderColor: type === 'line' ? primary : undefined,
                         borderWidth: type === 'line' ? 2 : 0,
                         fill: type === 'line', borderRadius: 6, tension: .35
                     }]

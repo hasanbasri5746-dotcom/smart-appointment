@@ -14,6 +14,16 @@
     }
     applyThemeIcon();
 
+    // Üst menüde bulunulan sayfayı vurgula
+    var currentPath = window.location.pathname.replace(/\/$/, '') || '/';
+    document.querySelectorAll('.glass-nav .nav-link').forEach(function (link) {
+        if (link.hash) return;
+        var linkPath = new URL(link.href, window.location.origin).pathname.replace(/\/$/, '') || '/';
+        if (linkPath === currentPath || (linkPath !== '/' && currentPath.indexOf(linkPath) === 0)) {
+            link.classList.add('active');
+        }
+    });
+
     document.getElementById('themeToggle')?.addEventListener('click', function () {
         var next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
         root.setAttribute('data-bs-theme', next);

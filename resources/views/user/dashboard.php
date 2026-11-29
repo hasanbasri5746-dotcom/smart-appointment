@@ -20,7 +20,7 @@ $firstName = explode(' ', trim((string) ($user['full_name'] ?? '')))[0];
     ];
     foreach ($cards as $card): ?>
         <div class="col-6 col-lg-3">
-            <div class="card-sa stat-card h-100">
+            <div class="card-sa stat-card stat-<?= e($card[3]) ?> h-100">
                 <div class="d-flex justify-content-between align-items-start">
                     <div>
                         <div class="stat-value"><?= (int) $card[1] ?></div>

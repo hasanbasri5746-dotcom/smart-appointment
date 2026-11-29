@@ -8,7 +8,7 @@ Demo giriş: `demo@randevu.com` / `Demo123!` · Yönetici: `admin@randevu.com` /
 
 > Not: Canlı demo, uygulamayı çalıştıran bilgisayar açıkken erişilebilir. Bağlantı kapanırsa yeni link için issues kısmına yazın.
 
-**Yeni eklenenler:** Lacivert + turuncu tema, yönetici panelinde aylık **randevu takvimi** (`/admin/takvim`) ve genişletilmiş örnek veri seti (11 kullanıcı, 15 randevu).
+**Yeni eklenenler:** Lacivert + turuncu tema, yönetici panelinde aylık **randevu takvimi** (`/admin/takvim`) ve genişletilmiş örnek veri seti (11 kullanıcı, 15 randevu). Arayüzde Plus Jakarta Sans tipografisi, Bootstrap tema değişkenleriyle uyumlu renk paleti, aktif menü vurguları ve düzenli kart/tablo/form görünümü kullanılmıştır.
 
 ---
 

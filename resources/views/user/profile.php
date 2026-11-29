@@ -8,7 +8,7 @@ $avatar = !empty($user['profile_image']) ? asset($user['profile_image']) : null;
 <div class="row g-4">
     <div class="col-lg-4">
         <div class="card-sa text-center h-100">
-            <div class="mx-auto mb-3 rounded-circle overflow-hidden d-grid place-items-center" style="width:110px;height:110px;background:rgba(79,70,229,.1);border:2px solid var(--sa-border)">
+            <div class="mx-auto mb-3 rounded-circle overflow-hidden d-grid place-items-center" style="width:110px;height:110px;background:rgba(30,58,138,.1);border:3px solid var(--sa-surface);box-shadow:0 0 0 1px var(--sa-border)">
                 <?php if ($avatar): ?>
                     <img src="<?= e($avatar) ?>" alt="Profil fotoğrafı" class="w-100 h-100 object-fit-cover">
                 <?php else: ?>

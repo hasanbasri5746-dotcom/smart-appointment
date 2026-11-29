@@ -1,6 +1,6 @@
 <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
     <div>
-        <h1 class="h2 fw-bold mb-1">Dashboard</h1>
+        <h1 class="h2 fw-bold mb-1">Genel Bakış</h1>
         <p class="text-secondary mb-0">Sistemin güncel durumu ve randevu istatistikleri.</p>
     </div>
     <div class="d-flex gap-2">
@@ -16,21 +16,21 @@
 <div class="row g-3 mb-4">
     <?php
     $cards = [
-        ['Toplam Kullanıcı', $usersCount ?? 0, 'bi-people', '#4f46e5'],
-        ['Toplam Randevu', $stats['total'] ?? 0, 'bi-calendar-check', '#06b6d4'],
+        ['Toplam Kullanıcı', $usersCount ?? 0, 'bi-people', '#1e3a8a'],
+        ['Toplam Randevu', $stats['total'] ?? 0, 'bi-calendar-check', '#f97316'],
         ['Bugünkü Randevu', $stats['today'] ?? 0, 'bi-calendar-day', '#f59e0b'],
         ['Bekleyen', $stats['pending'] ?? 0, 'bi-hourglass-split', '#ef4444'],
-        ['Onaylanan', $stats['confirmed'] ?? 0, 'bi-check-circle', '#3b82f6'],
+        ['Onaylanan', $stats['confirmed'] ?? 0, 'bi-check-circle', '#0ea5e9'],
         ['Tamamlanan', $stats['completed'] ?? 0, 'bi-trophy', '#10b981'],
         ['İptal Edilen', $stats['cancelled'] ?? 0, 'bi-x-circle', '#9f1239'],
-        ['Aktif Personel', $staffCount ?? 0, 'bi-person-badge', '#8b5cf6'],
+        ['Aktif Personel', $staffCount ?? 0, 'bi-person-badge', '#0d9488'],
     ];
     foreach ($cards as $card): ?>
         <div class="col-6 col-lg-3">
-            <div class="card-sa stat-card h-100">
+            <div class="card-sa stat-card h-100" style="--stat-color:<?= e($card[3]) ?>">
                 <div class="d-flex justify-content-between align-items-start">
                     <div><div class="stat-value"><?= (int) $card[1] ?></div><div class="stat-label mt-1"><?= e($card[0]) ?></div></div>
-                    <span class="stat-icon" style="color:<?= e($card[3]) ?>;background:<?= e($card[3]) ?>1a"><i class="bi <?= e($card[2]) ?>"></i></span>
+                    <span class="stat-icon"><i class="bi <?= e($card[2]) ?>"></i></span>
                 </div>
             </div>
         </div>
