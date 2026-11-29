@@ -351,12 +351,18 @@ INSERT INTO `users` (`id`, `full_name`, `email`, `phone`, `password`, `role`, `p
 INSERT INTO `staff` (`id`, `user_id`, `full_name`, `email`, `phone`, `description`, `is_active`) VALUES
 (1, NULL, 'Dr. Mehmet Kaya', 'mehmet.kaya@akillirandevu.com', '+90 532 100 10 10', 'Genel muayene ve diş hekimliği uzmanı.', 1),
 (2, NULL, 'Zeynep Demir', 'zeynep.demir@akillirandevu.com', '+90 532 200 20 20', 'Güzellik ve cilt bakım uzmanı.', 1),
-(3, NULL, 'Av. Can Öztürk', 'can.ozturk@akillirandevu.com', '+90 532 300 30 30', 'Kariyer ve hukuki danışman.', 1);
+(3, NULL, 'Av. Can Öztürk', 'can.ozturk@akillirandevu.com', '+90 532 300 30 30', 'Kariyer ve hukuki danışman.', 1),
+(4, NULL, 'Dr. Deniz Aksoy', 'deniz.aksoy@akillirandevu.com', '+90 532 400 40 40', 'Diş muayenesi ve kan alma işlemleri uzmanı.', 1),
+(5, NULL, 'Ece Yılmaz', 'ece.yilmaz@akillirandevu.com', '+90 532 500 50 50', 'Manikür ve cilt bakımı uzmanı.', 1),
+(6, NULL, 'Emre Çelik', 'emre.celik@akillirandevu.com', '+90 532 600 60 60', 'Kariyer danışmanı ve özel ders eğitmeni.', 1);
 
 INSERT INTO `staff_services` (`staff_id`, `service_id`) VALUES
 (1, 1), (1, 2), (1, 3),
 (2, 4), (2, 5), (2, 6),
-(3, 7), (3, 8), (3, 9);
+(3, 7), (3, 8), (3, 9),
+(4, 2), (4, 3),
+(5, 5), (5, 6),
+(6, 7), (6, 9);
 
 -- =====================================================================
 -- ÇALIŞMA SAATLERİ (1=Pazartesi ... 7=Pazar)
