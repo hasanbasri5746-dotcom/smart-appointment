@@ -245,6 +245,7 @@ final class Appointment extends Model
         $duration = max(1, (int) $service['duration_minutes']);
         $interval = max(5, (int) (setting('default_slot_interval', '30') ?: 30));
         $dayOfWeek = (int) $dateObj->format('N');
+        $isToday = $date === date('Y-m-d');
 
         $staffList = $staffId !== null && $staffId > 0
             ? array_filter([Staff::findActive($staffId)])
@@ -265,6 +266,10 @@ final class Appointment extends Model
                 }
 
                 while ($cursor + ($duration * 60) <= $dayEnd) {
+                    if ($isToday && $cursor < time()) {
+                        $cursor += $interval * 60;
+                        continue;
+                    }
                     $start = date('H:i:s', $cursor);
                     $end = date('H:i:s', $cursor + ($duration * 60));
                     $available = !self::hasConflict((int) $person['id'], $date, $start, $end, $userId);
@@ -459,6 +464,9 @@ final class Appointment extends Model
         }
 
         $startTs = strtotime($date . ' ' . substr($start, 0, 5) . ':00');
+        if ($startTs < time()) {
+            throw new ValidationException('Geçmiş saate randevu oluşturulamaz.');
+        }
         $endTs = $startTs + ($duration * 60);
         if (date('Y-m-d', $endTs) !== $date) {
             throw new ValidationException('Randevu süresi çalışma gününü aşıyor.');

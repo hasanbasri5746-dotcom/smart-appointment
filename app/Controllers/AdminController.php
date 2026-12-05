@@ -648,8 +648,10 @@ final class AdminController extends Controller
 
     public function settingsPost(): void
     {
+        // site_logo formda olmadığından burada tutulmaz; aksi halde her
+        // kayıtta boş değerle ezilir.
         $allowed = [
-            'site_name', 'site_logo', 'site_email', 'site_phone', 'site_address',
+            'site_name', 'site_email', 'site_phone', 'site_address',
             'appointment_cancellation_limit', 'appointment_advance_days',
             'default_slot_interval', 'timezone', 'items_per_page', 'maintenance_mode',
         ];

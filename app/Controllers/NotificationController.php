@@ -37,8 +37,11 @@ final class NotificationController extends Controller
 
     public function delete(int $id): void
     {
-        Notification::deleteOwned($id, auth()->id());
-        flash('success', 'Bildirim silindi.');
+        if (Notification::deleteOwned($id, auth()->id())) {
+            flash('success', 'Bildirim silindi.');
+        } else {
+            flash('error', 'Bildirim bulunamadı.');
+        }
         redirect('/bildirimler');
     }
 

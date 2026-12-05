@@ -48,10 +48,18 @@ final class Notification extends Model
 
     public static function markRead(int $id, int $userId): bool
     {
-        return Database::execute(
+        // rowCount() sadece değişen satırı saydığı için, zaten okunmuş bir
+        // bildirimi "bulunamadı" sanmamak adına önce sahiplik kontrol edilir.
+        if (self::findOwned($id, $userId) === null) {
+            return false;
+        }
+
+        Database::execute(
             'UPDATE notifications SET is_read = 1 WHERE id = :id AND user_id = :user_id',
             ['id' => $id, 'user_id' => $userId]
-        ) > 0;
+        );
+
+        return true;
     }
 
     public static function markAllRead(int $userId): void
@@ -70,12 +78,12 @@ final class Notification extends Model
         );
     }
 
-    public static function deleteOwned(int $id, int $userId): void
+    public static function deleteOwned(int $id, int $userId): bool
     {
-        Database::execute(
+        return Database::execute(
             'DELETE FROM notifications WHERE id = :id AND user_id = :user_id',
             ['id' => $id, 'user_id' => $userId]
-        );
+        ) > 0;
     }
 
     public static function allRecent(int $limit = 100): array
