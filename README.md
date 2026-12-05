@@ -1,12 +1,12 @@
 # AKILLI RANDEVU YÖNETİM SİSTEMİ
 
-## 🌐 CANLI DEMOYU AÇ
+## 🌐 CANLI DEMO
 
-**[>> SİTEYİ AÇ <<](https://abstracts-verification-indicated-atmosphere.trycloudflare.com)**
+**[>> SİTEYİ AÇ: akilli-randevu.rf.gd <<](https://akilli-randevu.rf.gd)**
 
 Demo giriş: `demo@randevu.com` / `Demo123!` · Yönetici: `admin@randevu.com` / `Admin123!`
 
-> Not: Canlı demo, uygulamayı çalıştıran bilgisayar açıkken erişilebilir. Bağlantı kapanırsa yeni link için issues kısmına yazın.
+> Kalıcı canlı adres (ücretsiz InfinityFree hosting). Yönetici hesabı güvenlik gereği ilk girişte şifre değiştirmenizi ister.
 
 **Yeni eklenenler:** Lacivert + turuncu tema, yönetici panelinde aylık **randevu takvimi** (`/admin/takvim`), kullanıcı panelinde kendi randevularını gösteren **takvimim** (`/takvimim`) ve tamamlanan randevulara **puan + yorum** sistemi (`/admin/yorumlar`). Plus Jakarta Sans tipografisi, Bootstrap tema değişkenleriyle uyumlu renk paleti, aktif menü vurguları ve düzenli kart/tablo/form görünümü kullanılmıştır.
 

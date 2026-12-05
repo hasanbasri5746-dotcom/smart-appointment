@@ -49,7 +49,8 @@ if (!function_exists('env')) {
 }
 
 define('APP_ROOT', dirname(__DIR__));
-define('PUBLIC_PATH', APP_ROOT . '/public');
+// Belge kökü: yerelde public/, paylaşımlı hostingte tüm dosyalar htdocs içinde olduğundan APP_ROOT.
+define('PUBLIC_PATH', is_dir(APP_ROOT . '/public') ? APP_ROOT . '/public' : APP_ROOT);
 define('STORAGE_PATH', APP_ROOT . '/storage');
 define('UPLOAD_PATH', PUBLIC_PATH . '/uploads');
 define('APP_NAME', (string) env('APP_NAME', 'Akıllı Randevu'));

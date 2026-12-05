@@ -1,10 +1,29 @@
-# Önerilen kurulum: Apache belge kökü (DocumentRoot) public/ dizinidir.
+# Belge kökü: yerelde public/, paylaşımlı hostingte htdocs/.
 <IfModule mod_rewrite.c>
     RewriteEngine On
+
+    # Kaynak, ayar ve veri klasörlerine doğrudan erişimi engelle
+    RewriteRule ^(app|config|database|resources|routes|storage)(/|$) - [F,L]
+
+    # .env ve diğer nokta dosyalarına erişimi engelle
+    RewriteRule (^|/)\. - [F,L]
+
+    # Tüm istekleri ön denetleyiciye yönlendir
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^ index.php [QSA,L]
 </IfModule>
+
+# Gizli dosyalara (.env vb.) erişimi ayrıca engelle
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
 
 Options -Indexes
 <IfModule mod_headers.c>
